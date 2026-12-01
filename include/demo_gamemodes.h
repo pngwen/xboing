@@ -1,5 +1,6 @@
 #ifndef _DEMO_GAMEMODES_H_
 #define _DEMO_GAMEMODES_H_
+#include <stdbool.h>
 
 #include <stdbool.h>
 
@@ -21,6 +22,7 @@ void RunEndMode(void);
 
 void LoseLife(void);
 int GetLivesRemaining(void);
+bool IsGamePaused(void);
 
 bool AdvanceToLevel(int delta);
 

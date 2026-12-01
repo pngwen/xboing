@@ -36,6 +36,7 @@ int GetScore(void);
 void AddToScore(int points);
 void ResetScore(void);
 bool CheckIfHighScore(int score);
+bool saveHighScores(const char* filename);   // <-- prototype for the function defined in scoreboard.c
 
 
 
