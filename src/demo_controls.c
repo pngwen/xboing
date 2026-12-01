@@ -27,6 +27,7 @@ bool IsInputSkipLevel(void) {
     return IsKeyPressed(KEY_N);
 }
 
+// Shift+P, because plain P is the pause key (see RunPlayMode).
 bool IsInputPreviousLevel(void) {
-    return IsKeyPressed(KEY_P);
+    return IsKeyPressed(KEY_P) && (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT));
 }
