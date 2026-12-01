@@ -315,7 +315,7 @@ void MoveBall(void) {
     bool flipy = false;
     int sideBounce = 0; // -1 = left, +1 = right, 0 = none
 
-    if (CheckCollisionRecs(GetBallCollisionRec(), getPlayWall(WALL_BOTTOM))) {
+    if (ball.speed > 0 && CheckCollisionRecs(GetBallCollisionRec(), getPlayWall(WALL_BOTTOM))) {
         ball.position.y = GAME_HEIGHT; // cheesy way to hide ball after loss
         startSound(SND_BALLLOST);  
 		
