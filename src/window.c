@@ -38,8 +38,10 @@ static void UpdateWindowSize(void)
 void InitGameWindow(void)
 {
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
-    SetWindowMinSize(GAME_WIDTH / 2, GAME_HEIGHT / 2);
     InitWindow(GAME_WIDTH, GAME_HEIGHT, "Rayboing Demo");
+    // must be after InitWindow: SetWindowMinSize() forwards to GLFW, which
+    // asserts if the window hasn't been created yet
+    SetWindowMinSize(GAME_WIDTH / 2, GAME_HEIGHT / 2);
     SetTargetFPS(60);
 
     // render target all game drawing goes into, at the base resolution
