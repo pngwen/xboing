@@ -285,7 +285,7 @@ void RenderGameScreen(void)
     DrawText(blocks, GAME_WIDTH - MeasureText(blocks, 20) - 10, 10, 20, WHITE);
 
     const char *score = TextFormat("Score: %d", GetCurrentScore());
-    DrawText(score, GetScreenWidth() - MeasureText(score, 20) - 10, GetScreenHeight() - 20, 20, WHITE);
+    DrawText(score, GAME_WIDTH - MeasureText(score, 20) - 10, GAME_HEIGHT - 20, 20, WHITE);
 
     // Display remaining time
     const char *time = TextFormat("Time Remaining: %d", getTime());
