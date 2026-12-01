@@ -4,6 +4,7 @@
 #include <raylib.h>
 
 #include "intro.h"
+#include "window.h"
 
 #define INTRO_TEXTURES "resource/textures/presents/"
 #define STAR_TEXTURES "resource/textures/stars/"
@@ -12,9 +13,6 @@
 #define LETTER_COUNT 6
 #define STAR_FRAME_COUNT 11
 #define LETTER_SPACING 10
-
-static const int SCREEN_WIDTH = 575;
-static const int SCREEN_HEIGHT = 720;
 
 static const char *letterFiles[LETTER_COUNT] = {
     "titleX.png",
@@ -103,8 +101,8 @@ static void UnloadIntroTextures(void) {
 }
 
 static void DrawSpaceBackground(void) {
-    for (int y = 0; y < SCREEN_HEIGHT; y += backgroundSpace.height) {
-        for (int x = 0; x < SCREEN_WIDTH; x += backgroundSpace.width) {
+    for (int y = 0; y < GAME_HEIGHT; y += backgroundSpace.height) {
+        for (int x = 0; x < GAME_WIDTH; x += backgroundSpace.width) {
             DrawTexture(backgroundSpace, x, y, WHITE);
         }
     }
@@ -120,8 +118,8 @@ static Rectangle GetTitleRectangle(void) {
     }
 
     return (Rectangle){
-        (SCREEN_WIDTH - width) / 2.0f,
-        (SCREEN_HEIGHT / 2.0f) - 100.0f,
+        (GAME_WIDTH - width) / 2.0f,
+        (GAME_HEIGHT / 2.0f) - 100.0f,
         (float)width,
         (float)height
     };
@@ -204,20 +202,20 @@ void ShowIntroScreen(void) {
         UpdateSparkle(&sparkle, deltaTime, elapsed, title);
         int revealedLetters = GetRevealedLetterCount(elapsed);
 
-        BeginDrawing();
+        BeginWindowSize();
             ClearBackground(BLACK);
             DrawSpaceBackground();
 
             DrawTexture(introPlanet, 100, 100, WHITE);
-            DrawTexture(introFlag, (SCREEN_WIDTH - introFlag.width) / 2, 20, WHITE);
-            DrawTexture(introJustin, (SCREEN_WIDTH - introJustin.width) / 2,
-                SCREEN_HEIGHT - introKibell.height - introJustin.height - 30, WHITE);
-            DrawTexture(introKibell, (SCREEN_WIDTH - introKibell.width) / 2,
-                SCREEN_HEIGHT - introKibell.height - 20, WHITE);
+            DrawTexture(introFlag, (GAME_WIDTH - introFlag.width) / 2, 20, WHITE);
+            DrawTexture(introJustin, (GAME_WIDTH - introJustin.width) / 2,
+                GAME_HEIGHT - introKibell.height - introJustin.height - 30, WHITE);
+            DrawTexture(introKibell, (GAME_WIDTH - introKibell.width) / 2,
+                GAME_HEIGHT - introKibell.height - 20, WHITE);
 
             float presentsAlpha = 1.0f - Clamp01((elapsed - PRESENTS_HOLD_TIME) / PRESENTS_FADE_TIME);
             if (presentsAlpha > 0.0f) {
-                int presentsX = (SCREEN_WIDTH - introPresents.width) / 2;
+                int presentsX = (GAME_WIDTH - introPresents.width) / 2;
                 int presentsY = (int)(title.y + (title.height - introPresents.height) / 2.0f);
                 DrawTexture(introPresents, presentsX, presentsY, Fade(WHITE, presentsAlpha));
             }
@@ -239,10 +237,10 @@ void ShowIntroScreen(void) {
                 int promptSize = 20;
                 int promptWidth = MeasureText(prompt, promptSize);
                 int promptY = (int)(title.y + title.height) + 40;
-                DrawText(prompt, (SCREEN_WIDTH - promptWidth) / 2, promptY,
+                DrawText(prompt, (GAME_WIDTH - promptWidth) / 2, promptY,
                     promptSize, Fade(LIGHTGRAY, promptAlpha));
             }
-        EndDrawing();
+        EndWindowSize();
 
         if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER) || IsKeyPressed(KEY_SPACE)) {
             printf("Intro ended - start requested\n");
