@@ -7,6 +7,7 @@
 #include "demo_ball.h"
 #include "demo_gamemodes.h"
 #include "demo_blockloader.h"
+#include "coord.h"
 #include "audio.h"
 #include "window.h"
 
@@ -38,7 +39,7 @@ Ball ball = {0};
 
 float releaseAngle = 0;
 
-Vector2 GetSpawnPoint(void);
+Coord GetSpawnPoint(void);
 void AnimateBall(void);
 Rectangle GetBallCollisionRec(void);
 void DrawGuide(void);
@@ -76,7 +77,7 @@ void FreeBall(void) {
 
 void ResetBall(void) {
 
-    ball.position = GetSpawnPoint();
+    ball.position = CoordToVector2(GetSpawnPoint());
     ball.sticky = false;
     ball.attached = false;
     ball.spawned = true;
@@ -114,12 +115,12 @@ void ReleaseBall(void) {
 }
 
 
-Vector2 GetSpawnPoint(void) {
-    Vector2 spawn = GetBallSpawnPointOnPaddle();
-    return (Vector2){
+Coord GetSpawnPoint(void) {
+    Coord spawn = GetBallSpawnPointOnPaddle();
+    return MakeCoord(
         spawn.x - ball.img[ball.imgIndex].width / 2,
         spawn.y - ball.img[ball.imgIndex].height
-    };
+    );
 }
 
 
@@ -276,7 +277,7 @@ void MoveBall(void) {
 
     // keep spawned ball on paddle center
     if (ball.spawned) {
-        ball.position = GetSpawnPoint();
+        ball.position = CoordToVector2(GetSpawnPoint());
         return;
     }
 
